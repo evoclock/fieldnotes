@@ -31,6 +31,11 @@ TAGLINE = ("Writing and evidence: agent systems, models, evaluation and "
 # theme keys, ISO date, meta line, title, blurb, path, thumbnail, alt text.
 # An entry may carry several themes; it then appears under each of them.
 ENTRIES = [
+ (["models", "comp-bio"], "2026-12-02", "On the bitter lesson, scaling, and data quality in biology · 2 December 2026",
+  "The right data beats more data (duh!)",
+  "A short fieldnotes piece on why adding more data and more FLOPs is the wrong reflex for biology, and why the quality of the data matters more than the quantity.",
+  "articles/the-right-data-beats-more-data.html", "articles/source_assets/extra-big-ass-taco.jpg",
+  "Tom Cruise in Minority Report: Would you like to try our Extra Big-Ass Taco... now with more molecules?"),
  (["comp-bio", "evaluation"], "2026-10-23", "Circadian ChIP-seq · 23 October 2026",
   "60% of the time, it works every time",
   "Is published research data ready to train models? I revisit four circadian ChIP-seq studies and what their raw data can support under consistent reanalysis.",
