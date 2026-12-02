@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="On the bitter lesson, scaling, and data quality in biology.">
+<link rel="canonical" href="https://evoclock.github.io/fieldnotes/articles/the-right-data-beats-more-data.html">
+<meta property="og:image" content="https://evoclock.github.io/fieldnotes/articles/source_assets/extra-big-ass-taco.jpg">
+<title>The right data beats more data (duh!) | Fieldnotes</title>
+<link rel="stylesheet" href="../assets/fieldnote.css">
+<style>
+.fieldnote-page header .article-thumbnail{display:block;width:min(100%,636px);height:auto;margin:1.75rem 0 0;border:1px solid #655f59;border-radius:10px}
+.fieldnote-page article figure{width:min(100%,700px);margin:1.65rem auto;padding:1rem;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.fieldnote-page article figure a{display:block;cursor:zoom-in}
+.fieldnote-page article figure img{display:block;width:100%;height:auto;min-height:0;max-height:none;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.fieldnote-page article figure figcaption{margin-top:.55rem;color:var(--muted);font-size:18px;line-height:1.5}
+.fieldnote-page article blockquote{margin:1.4rem 0;padding:.2rem 0 .2rem 1.2rem;border-left:4px solid var(--orange);color:var(--ink)}
+</style>
+</head>
+<body class="fieldnote-page">
+<main>
+<header>
+<p class="eyebrow">Fieldnote &middot; computational biology &middot; models</p>
+<h1>The right data beats more data (duh!)</h1>
+<p class="subtitle">On the bitter lesson, scaling, and data quality in biology.</p>
+<img class="article-thumbnail" src="source_assets/extra-big-ass-taco.jpg" alt="Tom Cruise in Minority Report: Would you like to try our Extra Big-Ass Taco... now with more molecules?">
+<p class="byline">Julen Gamboa · 2 December 2026</p>
+</header>
+<article>
+<p>Kathryne Metcalf posted a NeurIPS 2026 position paper, written with Lorin Crawford, Mary L. Gray, Kevin K. Yang, and Alex Lu: <em>Bigger Isn't Better: Why the Indiscriminate Scaling of Foundation Models Can't Solve Biology</em>. She asked why recent work in AI for biology has not matched AlphaFold, "especially when Dario said biology was gonna be 'solved'."</p>
+<p>A familiar reflex sits behind that question. "Bitter-lesson understanders" tend to read most hard problems as solvable by adding more data and more FLOPs, and some of the people leading frontier labs, Dario Amodei among them, talk about biology in much the same way. In biology, I would argue the bottleneck is often less about how much data we have and more about how good it is.</p>
+<figure>
+<a href="source_assets/metcalf-thread.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="source_assets/metcalf-thread.png" alt="Kathryne Metcalf announcing the NeurIPS 2026 position paper Bigger Isn't Better"></a>
+</figure>
+<p><em>@technophobos (Kathryne Metcalf), 2 December 2026. <a href="https://x.com/technophobos/status/2127954987812802846">Post</a></em></p>
+<p>Sutton's 2019 essay, <em>The Bitter Lesson</em>, is not a brief for that reflex. He walked through chess, Go, speech, and vision: researchers kept building their own knowledge into the system, then lost to methods that could actually use more computation. "We want AI agents that can discover like we can, not which contain what we have discovered." The essay is about how to spend compute. It is not a promise that more FLOPs will solve biology.</p>
+<p>Beyer's humorous quip certainly hints at the usual zeal with which "Bitter-lesson understanders" tend to flock to threads where scaling compute is part of the conversation.</p>
+<figure>
+<a href="source_assets/giffmana.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="source_assets/giffmana.png" alt="Lucas Beyer quoting Richard Sutton, with the reply Not bitter lesson pilled enough. He's ngmi."></a>
+</figure>
+<p><em>@giffmana (Lucas Beyer), 7 November 2026, quoting @RichardSSutton. <a href="https://x.com/giffmana/status/2119159761925185634">Post</a></em></p>
+<p>Romain Lacombe has made the counterpoint more than once, most recently when the idea resurfaced in a poll asking whether medicine would go through its own brute-force bitter lesson. Sutton never claimed that scaling compute solves everything. The methods that win are the ones that scale with both compute and data, as deep learning did over hand-crafted vision features and web search did over human curation. Brute-force simulation of biology fits neither pattern. It is not learning or search, it parallelises poorly on GPUs, and it rarely improves with more data, outside special cases such as assimilating weather observations. Invoking the bitter lesson to promise that biology will be "solved" this way is a category error.</p>
+<figure>
+<a href="source_assets/rlacombe-1026.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="source_assets/rlacombe-1026.png" alt="Romain Lacombe on the category error of treating the bitter lesson as brute-force simulation of biology"></a>
+</figure>
+<p><em>@rlacombe (Romain Lacombe), 26 October 2026. <a href="https://x.com/rlacombe/status/2114567687301144994">Post</a></em></p>
+<figure>
+<a href="source_assets/rlacombe-1102.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="source_assets/rlacombe-1102.png" alt="Romain Lacombe writing Don't make me tap the sign. This isn't what the Bitter Lesson says"></a>
+</figure>
+<p><em>@rlacombe (Romain Lacombe), 2 November 2026, replying to Eric Topol's poll. <a href="https://x.com/rlacombe/status/2117179001777373330">Post</a></em></p>
+<p>Where Sutton's essay is exposed is its assumption that the training signal or environment faithfully reflects reality. That held for chess and Go, because the rules are the ground truth. In biology, models learn from assays, databases, and benchmarks that carry sampling bias and methodological artifacts, and scale learns those artifacts more faithfully. The line to keep is that the right data beats more data.</p>
+<p>Metcalf, Crawford, Gray, Yang, and Lu do not discuss Sutton, but they show how that assumption breaks in biology: convenient proxy metrics can look like progress without biological insight; pretraining objectives borrowed from language often fail to match genomic or single-cell structure; and AlphaFold succeeded because of decades of curated data and a well-scoped, verifiable problem, not because of scale alone. Their conclusion is that this will not be fixed by a bigger model. Publishing and career incentives have to change.</p>
+<p>They name the habit of treating whatever data we already have as the right training material "data serendipity," and they write that "scaling is not inherently beneficial: more data is not necessarily a substitute for the right data." Researchers too often "conflate high scores on proxy metrics with biologically-useful model improvements." "The convenience of pretraining tasks borrowed from NLP has led to widespread adoption without sufficient consideration of biological fit." AlphaFold, they write, is "the intentional and long-awaited culmination of decades of effortful data curation and problem scoping." They take the position that "it is meaningless to propose research trajectories that would address the current technical limitations of biological foundation models without simultaneously moving to resolve misplaced structural incentives."</p>
+<figure>
+<a href="source_assets/paper.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="source_assets/paper.png" alt="First page of Metcalf, Crawford, Gray, Yang, and Lu, Bigger Isn't Better, NeurIPS 2026 Position Paper Track, showing the title, authors and abstract"></a>
+</figure>
+<p><em>Metcalf, Crawford, Gray, Yang, and Lu, "Bigger Isn't Better," NeurIPS 2026 Position Paper Track. <a href="https://openreview.net/forum?id=1SNf7AVj6d">OpenReview</a></em></p>
+<p>Declaring biology solved is not a new fashion either. As Michael Baym puts it, biology has its own bitter lesson: generations of physicists and mathematicians have arrived convinced that a little more of their kind of intelligence would crack it. Many made notable contributions along the way. Plenty were also humbled in the process, and I suspect more will be.</p>
+<figure>
+<a href="source_assets/baym.png" target="_blank" rel="noopener" aria-label="Open full-size figure"><img src="source_assets/baym.png" alt="Michael Baym on biology having its own bitter lesson"></a>
+</figure>
+<p><em>@baym (Michael Baym), 13 November 2026. <a href="https://x.com/baym/status/2121257838894825897">Post</a></em></p>
+<p>Metcalf and colleagues also show that bigger is not automatically better in practice. Smaller, more specialised models with more tailored assumptions often outperform Evo2 on tasks such as variant effect prediction, and current single-cell methods can plateau with pretraining datasets a fraction the size of today's corpora. I would push that further: if the biology we care about is rare or poorly represented in convenient datasets, higher recall with lower precision does not solve the problem, and a smaller model with better data and methods can outperform a large one when the real biology lives in the tails of the distribution, as it often does.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://openreview.net/forum?id=1SNf7AVj6d">Metcalf, K., Crawford, L., Gray, M. L., Yang, K. K., and Lu, A. (2026). <em>Bigger Isn't Better: Why the Indiscriminate Scaling of Foundation Models Can't Solve Biology</em>. 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Position Paper Track</a>.</li>
+<li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Sutton, R. S. (2019). <em>The Bitter Lesson</em></a>.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>
